@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: finova-backend
+  autoconfigure:
+    # We use JWT, so Spring's default in-memory user (and its generated password) is not needed.
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    # Values come from environment variables. Never commit real credentials.
+    url: ${DB_URL:jdbc:mysql://localhost:3306/finova?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:finova}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Schema is owned by Flyway. Set HIBERNATE_DDL_AUTO=validate to make Hibernate double-check entities.
+      ddl-auto: ${HIBERNATE_DDL_AUTO:none}
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+  api-docs:
+    path: /v3/api-docs
+
+finova:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  jwt:
+    # Leave JWT_SECRET empty for local development: a random temporary secret is created at startup
+    # (logins are lost on restart). In production set a random value of at least 32 characters.
+    secret: ${JWT_SECRET:}
+    issuer: finova
+    access-token-minutes: 15
+    refresh-token-days: 7
+  auth:
+    require-email-verification: ${REQUIRE_EMAIL_VERIFICATION:false}
+    reset-token-minutes: 30
+    verification-token-hours: 24
+  rate-limit:
+    auth-per-minute: ${AUTH_RATE_LIMIT_PER_MINUTE:10}
+  mail:
+    # DEV ONLY: logs verification/reset links to the console (they contain secret tokens). Keep false elsewhere.
+    dev-log-links: ${MAIL_DEV_LOG_LINKS:false}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

@@ -1,0 +1,27 @@
+-- FINOVA V7: default categories visible to every user (user_id NULL). Icons are Lucide icon names.
+
+INSERT INTO categories (user_id, name, kind, icon, color, is_default) VALUES
+ (NULL, 'Food & Dining',     'EXPENSE', 'utensils',        '#F97316', TRUE),
+ (NULL, 'Groceries',         'EXPENSE', 'shopping-basket', '#22C55E', TRUE),
+ (NULL, 'Transport',         'EXPENSE', 'bus',             '#3B82F6', TRUE),
+ (NULL, 'Rent & Housing',    'EXPENSE', 'home',            '#8B5CF6', TRUE),
+ (NULL, 'Utilities',         'EXPENSE', 'zap',             '#EAB308', TRUE),
+ (NULL, 'Health',            'EXPENSE', 'heart-pulse',     '#EF4444', TRUE),
+ (NULL, 'Education',         'EXPENSE', 'graduation-cap',  '#0EA5E9', TRUE),
+ (NULL, 'Entertainment',     'EXPENSE', 'clapperboard',    '#EC4899', TRUE),
+ (NULL, 'Shopping',          'EXPENSE', 'shopping-bag',    '#A855F7', TRUE),
+ (NULL, 'Travel',            'EXPENSE', 'plane',           '#14B8A6', TRUE),
+ (NULL, 'Subscriptions',     'EXPENSE', 'repeat',          '#6366F1', TRUE),
+ (NULL, 'Insurance',         'EXPENSE', 'shield-check',    '#64748B', TRUE),
+ (NULL, 'EMI & Loans',       'EXPENSE', 'landmark',        '#B45309', TRUE),
+ (NULL, 'Personal Care',     'EXPENSE', 'sparkles',        '#F472B6', TRUE),
+ (NULL, 'Gifts & Donations', 'EXPENSE', 'gift',            '#FB7185', TRUE),
+ (NULL, 'Other',             'EXPENSE', 'tag',             '#94A3B8', TRUE),
+ (NULL, 'Salary',            'INCOME',  'briefcase',       '#19C2B0', TRUE),
+ (NULL, 'Business',          'INCOME',  'store',           '#0FA596', TRUE),
+ (NULL, 'Freelance',         'INCOME',  'laptop',          '#2DD4BF', TRUE),
+ (NULL, 'Investments',       'INCOME',  'trending-up',     '#7C5CFF', TRUE),
+ (NULL, 'Interest',          'INCOME',  'percent',         '#6644F0', TRUE),
+ (NULL, 'Gift Received',     'INCOME',  'gift',            '#F59E0B', TRUE),
+ (NULL, 'Refund',            'INCOME',  'undo-2',          '#38BDF8', TRUE),
+ (NULL, 'Other Income',      'INCOME',  'tag',             '#94A3B8', TRUE);
